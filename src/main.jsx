@@ -9,8 +9,8 @@ import FavoriteMoviesPage from "./pages/favoriteMoviesPage";
 import MovieReviewPage from "./pages/movieReviewPage";
 import SiteHeader from './components/siteHeader';
 import MoviesContextProvider from "./contexts/moviesContext";
-import AddMovieReviewPage from './pages/addMovieReviewPage'
-
+import AddMovieReviewPage from './pages/addMovieReviewPage';
+//import TrendingMoviesPage from './pages/trendingMoviesPage';
 
 
 const queryClient = new QueryClient({
@@ -30,7 +30,8 @@ const App = () => {
         <SiteHeader />
         <MoviesContextProvider>
           <Routes>
-            <Route path="/movies/favorites" element={<FavoriteMoviesPage />} />
+            <Route path="/movies/favorites" element={<FavoriteMoviesPage />} /> 
+            
             <Route path="/reviews/:id" element={<MovieReviewPage />} />
             <Route path="/reviews/form" element={<AddMovieReviewPage />} />
             <Route path="/movies/:id" element={<MoviePage />} />
@@ -47,3 +48,5 @@ const App = () => {
 
 const rootElement = createRoot(document.getElementById("root"))
 rootElement.render(<App />);
+
+// <Route path="/movies/trending" element={<TrendingMoviesPage />} />

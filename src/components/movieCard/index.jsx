@@ -30,8 +30,22 @@ export default function MovieCard({ movie, action }) {
     e.preventDefault();
     addToFavorites(movie);
   };
+  let Date1 = (movie.release_date);
+  var months = [ "Jan", "Feb", "Mar", "Apr", "May", "Jun", 
+           "Jul", "Aug", "Sep", "Oct", "Nov", "Dec" ];
 
+   
+  function DateConversion(Date1) {
+    Date1=(movie.release_date).substr(2,2); //yr
+    Date1=(movie.release_date).substr(5,2)+' '+Date1; //month yr
+    Date1=(movie.release_date.substr(-2)+' '+Date1); //day onth yr
+   // var month = Number[(movie.release_date).substr(5,2)]
 
+   // Date1= (movie.release_date.substr(-2)+' '+months[month]+' '+(movie.release_date).substr(2,2);
+    return Date1;
+    
+  };
+  
   return (
     <Card>
       <CardHeader
@@ -62,7 +76,7 @@ export default function MovieCard({ movie, action }) {
           <Grid size={{ xs: 6 }}>
             <Typography variant="h6" component="p">
               <CalendarIcon fontSize="small" />
-              {movie.release_date}
+              {DateConversion(Date1)}
             </Typography>
           </Grid>
           <Grid size={{ xs: 6 }}>
